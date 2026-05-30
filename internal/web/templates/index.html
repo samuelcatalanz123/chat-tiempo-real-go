@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat en tiempo real ⚡</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>⚡ Chat en tiempo real</h1>
+    <p class="sub">Abre esta página en varias pestañas y escribe: ¡los mensajes aparecen al instante en todas!</p>
+
+    <div class="nombre">
+      Tu nombre: <input id="nombre" type="text" value="Anónimo" maxlength="20">
+    </div>
+
+    <div id="chat" class="chat"></div>
+
+    <form id="form" class="barra">
+      <input id="msg" type="text" placeholder="Escribe un mensaje..." autocomplete="off" autofocus>
+      <button type="submit">Enviar</button>
+    </form>
+
+    <p id="estado" class="estado">Conectando...</p>
+  </main>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const form = document.getElementById("form");
+    const msg = document.getElementById("msg");
+    const nombre = document.getElementById("nombre");
+    const estado = document.getElementById("estado");
+
+    // Abrimos la conexión WebSocket con nuestro servidor Go.
+    const protocolo = location.protocol === "https:" ? "wss://" : "ws://";
+    const ws = new WebSocket(protocolo + location.host + "/ws");
+
+    ws.onopen = () => { estado.textContent = "🟢 Conectado"; };
+    ws.onclose = () => { estado.textContent = "🔴 Desconectado"; };
+
+    // Cuando llega un mensaje del servidor, lo mostramos en el chat.
+    ws.onmessage = (e) => {
+      const div = document.createElement("div");
+      div.className = "mensaje";
+      div.textContent = e.data;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    };
+
+    // Al enviar el formulario, mandamos "nombre: mensaje" por el WebSocket.
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const texto = msg.value.trim();
+      if (!texto) return;
+      ws.send((nombre.value || "Anónimo") + ": " + texto);
+      msg.value = "";
+    });
+  </script>
+</body>
+</html>

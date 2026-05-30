@@ -1,0 +1,36 @@
+:root { --bg: #faf5ff; --card: #fff; --accent: #8b5cf6; --text: #1f2933; }
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); margin: 0; padding: 28px 16px;
+}
+main { max-width: 600px; margin: 0 auto; }
+h1 { margin: 0 0 4px; }
+.sub { color: #6b7280; margin: 0 0 16px; font-size: 14px; }
+
+.nombre { margin-bottom: 10px; font-size: 14px; color: #4b5563; }
+.nombre input {
+  padding: 6px 10px; border: 1px solid #d8b4fe; border-radius: 8px; font-size: 14px;
+}
+
+.chat {
+  height: 55vh; overflow-y: auto; background: var(--card);
+  border: 1px solid #e9d5ff; border-radius: 16px; padding: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.mensaje {
+  background: #f3e8ff; padding: 9px 13px; border-radius: 12px;
+  align-self: flex-start; max-width: 85%; line-height: 1.4; word-break: break-word;
+}
+
+.barra { display: flex; gap: 8px; margin-top: 12px; }
+#msg {
+  flex: 1; padding: 12px 14px; border: 1px solid #d8b4fe; border-radius: 12px; font-size: 15px;
+}
+#msg:focus { outline: none; border-color: var(--accent); }
+.barra button {
+  padding: 12px 22px; background: var(--accent); color: #fff; border: 0;
+  border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer;
+}
+.barra button:hover { background: #7c3aed; }
+.estado { text-align: center; color: #9ca3af; font-size: 13px; margin-top: 10px; }
