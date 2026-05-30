@@ -1,0 +1,3 @@
+/chat-tiempo-real-go
+*.test
+.DS_Store
