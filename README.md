@@ -1,5 +1,9 @@
 # Chat en tiempo real (Go + WebSockets)
 
+[![CI](https://github.com/samuelcatalanz123/chat-tiempo-real-go/actions/workflows/ci.yml/badge.svg)](https://github.com/samuelcatalanz123/chat-tiempo-real-go/actions/workflows/ci.yml)
+![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 Un chat web donde varias personas escriben y los mensajes aparecen **al instante**
 en todas las pantallas, sin recargar. Hecho en **Go** con **WebSockets**
 (`gorilla/websocket`). Por dentro usa **goroutines y channels**.
